@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build checkout') {
+            steps {
+                echo 'Cloning the git project repository'
+                git branch: 'main', 
+                url: 'https://github.com/mahathireddy2107-lgtm/mindcircuit18d_mahathi.git'
+            }
+        }
+
+        stage('Build artifact') {
+            steps {
+                echo 'Building the artifact using maven'
+                sh 'mvn clean install'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying to tomcat'
+                deploy adapters: [tomcat9(alternativeDeploymentContext: '', 
+                credentialsId: 'tomcat', 
+                path: '', 
+                url: 'http://ec2-3-25-238-97.ap-southeast-2.compute.amazonaws.com:8090/')], 
+                contextPath: 'mahapipeline', 
+                war: '**/*.war'
+            }
+        }
+    }
+}
