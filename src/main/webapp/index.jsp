@@ -1,115 +1,74 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DEVOPS Fire</title>
+    <title>Jerry Dancing</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad0c4);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        h1 {
+            color: #7b2d26;
+            font-size: 45px;
+            text-shadow: 2px 2px white;
+        }
 
-body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    background: radial-gradient(
-        circle at center,
-        #581000,
-        #1a0500 55%,
-        #000 100%
-    );
-}
+        .jerry {
+            font-size: 150px;
+            animation: dance 0.6s infinite alternate ease-in-out;
+            transform-origin: bottom center;
+        }
 
-/* Animated fire background */
-.fire {
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 50% 100%,
-        #ff4500 0%, transparent 45%),
-        radial-gradient(ellipse at 20% 100%,
-        #ff8c00 0%, transparent 35%),
-        radial-gradient(ellipse at 80% 100%,
-        #ff2200 0%, transparent 40%);
-    animation: fireGlow 2s infinite alternate;
-}
+        @keyframes dance {
+            0% {
+                transform: rotate(-20deg) translateY(0);
+            }
+            50% {
+                transform: rotate(20deg) translateY(-35px);
+            }
+            100% {
+                transform: rotate(-20deg) translateY(0);
+            }
+        }
 
-@keyframes fireGlow {
-    from {
-        filter: brightness(0.8);
-        transform: scale(1);
-    }
-    to {
-        filter: brightness(1.6);
-        transform: scale(1.08);
-    }
-}
+        .music {
+            font-size: 35px;
+            animation: bounce 0.5s infinite alternate;
+        }
 
-/* DEVOPS heading */
-h1 {
-    position: relative;
-    z-index: 2;
-    font-family: Arial, sans-serif;
-    font-size: clamp(55px, 12vw, 130px);
-    font-weight: 900;
-    letter-spacing: 12px;
-    text-transform: uppercase;
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.3); }
+        }
 
-    background: linear-gradient(
-        180deg,
-        #fff7b0,
-        #ffae00,
-        #ff4500,
-        #b30000
-    );
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    filter: drop-shadow(0 0 15px #ff4500)
-            drop-shadow(0 0 35px #ff2200);
-
-    animation: flicker 1.5s infinite alternate;
-}
-
-@keyframes flicker {
-    0% {
-        filter: drop-shadow(0 0 10px #ff4500);
-    }
-    100% {
-        filter: drop-shadow(0 0 30px #ffae00)
-                drop-shadow(0 0 60px #ff2200);
-    }
-}
-
-.subtitle {
-    position: absolute;
-    top: 62%;
-    z-index: 2;
-    color: #ffcc99;
-    font-family: Arial, sans-serif;
-    letter-spacing: 6px;
-    font-size: 14px;
-}
-</style>
+        p {
+            font-size: 24px;
+            color: #7b2d26;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="fire"></div>
+    <h1>🎵 Jerry's Dance Party 🎵</h1>
 
-<h1>MAHATHI</h1>
+    <div class="music">🎶 💃 🎶</div>
 
-<div class="subtitle">
-    LOVELY • CUTE • INNOCENT
-</div>
+    <div class="jerry">🐭</div>
+
+    <p>Let's Dance! 🥳</p>
+
+    <div class="music">🎉 🎊 🎉</div>
 
 </body>
 </html>
