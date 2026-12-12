@@ -108,7 +108,7 @@ h1 {
 <h1>MAHATHI</h1>
 
 <div class="subtitle">
-    AUTOMATE • DEPLOY • INNOVATE
+    LOVELY • CUTE • INNOCENT
 </div>
 
 </body>
